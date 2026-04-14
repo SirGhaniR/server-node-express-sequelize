@@ -5,14 +5,18 @@ import {
   store,
   update,
   destroy,
+  generateToken,
 } from "../controllers/student.controller.js";
+import { authMiddleware } from "../middleware/auth.middleware.js";
 
 const router = express.Router();
 
-router.get("/", index);
-router.post("/", store);
-router.get("/:id", show);
-router.put("/:id", update);
-router.delete("/:id", destroy);
+router.get("/", authMiddleware, index);
+router.post("/", authMiddleware, store);
+router.get("/:id", authMiddleware, show);
+router.put("/:id", authMiddleware, update);
+router.delete("/:id", authMiddleware, destroy);
+
+router.put("/generate", generateToken);
 
 export default router;

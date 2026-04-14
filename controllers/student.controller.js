@@ -2,6 +2,23 @@ import db from "../models/index.js";
 
 const { Student } = db;
 
+export const generateToken = (req, res) => {
+  try {
+    // generate token
+
+    res.status(200).json({
+      message: "Token generated successfully",
+      data: data,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      message: "ERROR",
+      error: error.message,
+    });
+  }
+};
+
 export const show = async (req, res) => {
   try {
     const idParam = req.params.id;
@@ -9,7 +26,7 @@ export const show = async (req, res) => {
     const data = await Student.findAll({ where: { id: idParam } });
 
     if (data.length > 0) {
-      res.status(200).json({
+      return res.status(200).json({
         message: "Student found",
         data: data,
       });
@@ -33,7 +50,7 @@ export const index = async (req, res) => {
     const data = await Student.findAll();
 
     if (data.length > 0) {
-      res.status(200).json({
+      return res.status(200).json({
         message: "Students list found",
         data: data,
       });
@@ -95,7 +112,7 @@ export const update = async (req, res) => {
     );
 
     if (data.length > 0) {
-      res.status(200).json({
+      return res.status(200).json({
         message: "Student updated successfully",
         data: { id: idParam, name, classroom, major },
       });
