@@ -1,6 +1,7 @@
 import express from "express";
 import studentRoutes from "./routes/student.route.js";
 import authRoutes from "./routes/auth.route.js";
+import bookRoutes from "./routes/book.route.js";
 import cors from "cors";
 import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
@@ -19,6 +20,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/service/students", cors(corsOption), studentRoutes);
 app.use("/service/auth", cors(corsOption), authRoutes);
+app.use("/service/books", cors(corsOption), bookRoutes);
 
 app.get("/", (req, res) => {
   res.send({
@@ -26,7 +28,7 @@ app.get("/", (req, res) => {
   });
 });
 
-let PORT = process.env.PORT;
+let PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
   console.log(`Server running on PORT: ${PORT}`);
 });

@@ -5,7 +5,6 @@ import {
   store,
   update,
   destroy,
-  generateToken,
 } from "../controllers/student.controller.js";
 import { authMiddleware } from "../middleware/auth.middleware.js";
 
@@ -16,7 +15,5 @@ router.post("/", authMiddleware, store);
 router.get("/:id", authMiddleware, show);
 router.put("/:id", authMiddleware, update);
 router.delete("/:id", authMiddleware, destroy);
-
-router.put("/generate", generateToken);
 
 export default router;
